@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunit Kumar Singh — Senior Technology Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14;
+    --bg2: #0d1220;
+    --bg3: #111827;
+    --surface: #151d2e;
+    --gold: #c8973a;
+    --gold-light: #e4b95a;
+    --gold-dim: rgba(200,151,58,0.15);
+    --blue: #4a90d9;
+    --blue-dim: rgba(74,144,217,0.1);
+    --text: #e8eaf0;
+    --text-muted: #7b8a9e;
+    --text-dim: #4a566a;
+    --border: rgba(200,151,58,0.12);
+    --border-light: rgba(232,234,240,0.06);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1000; opacity: 0.4;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(8,12,20,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    padding: 0 4rem;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(200,151,58,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,151,58,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 60% 70% at 80% 50%, black, transparent);
+  }
+
+  .hero-orb {
+    position: absolute; right: -5vw; top: 50%;
+    transform: translateY(-50%);
+    width: 55vw; height: 55vw; max-width: 750px; max-height: 750px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%,
+      rgba(200,151,58,0.08) 0%,
+      rgba(74,144,217,0.05) 40%,
+      transparent 70%);
+    filter: blur(40px);
+    animation: breathe 8s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.6; }
+    50% { transform: translateY(-50%) scale(1.06); opacity: 1; }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 780px;
+  }
+
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s 0.1s both;
+  }
+
+  .eyebrow-line {
+    width: 40px; height: 1px; background: var(--gold);
+  }
+
+  .eyebrow-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.2s both;
+  }
+
+  h1 span { color: var(--gold); font-weight: 600; }
+
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    max-width: 560px;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s 0.35s both;
+  }
+
+  .hero-stats {
+    display: flex; gap: 3rem;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s 0.45s both;
+  }
+
+  .stat-item { border-left: 1px solid var(--gold); padding-left: 1rem; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    margin-top: 0.25rem;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1.25rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.55s both;
+  }
+
+  .btn-primary {
+    padding: 0.85rem 2.2rem;
+    background: var(--gold);
+    color: #080c14;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: all 0.3s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(200,151,58,0.3);
+  }
+
+  .btn-ghost {
+    padding: 0.85rem 2.2rem;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .hero-location {
+    position: absolute; bottom: 3rem; left: 4rem; right: 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    animation: fadeUp 0.8s 0.7s both;
+  }
+
+  .location-badge {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+  }
+
+  .location-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold); 
+    box-shadow: 0 0 8px var(--gold);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .scroll-hint {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+
+  .scroll-line {
+    width: 40px; height: 1px; background: var(--text-dim);
+    position: relative; overflow: hidden;
+  }
+
+  .scroll-line::after {
+    content: '';
+    position: absolute; left: -100%; top: 0;
+    width: 100%; height: 100%;
+    background: var(--gold);
+    animation: scanline 2s ease-in-out infinite;
+  }
+
+  @keyframes scanline {
+    to { left: 100%; }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 4rem; }
+
+  .section-header {
+    display: flex; align-items: center; gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+
+  .section-line {
+    flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--bg2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.9;
+  }
+
+  .about-text p strong { color: var(--text); font-weight: 500; }
+
+  .highlight-box {
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    padding: 1.5rem 1.75rem;
+    margin-top: 2rem;
+  }
+
+  .highlight-box p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .about-sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    padding: 1.5rem;
+    transition: border-color 0.3s;
+  }
+
+  .info-card:hover { border-color: var(--border); }
+
+  .info-card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .info-card-value {
+    font-size: 0.95rem;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .info-card-value a {
+    color: var(--blue);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+
+  .info-card-value a:hover { color: var(--gold); }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg); }
+
+  .exp-timeline { position: relative; }
+
+  .exp-timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+
+  .exp-item {
+    padding: 0 0 4rem 3rem;
+    position: relative;
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.6s ease;
+  }
+
+  .exp-item.visible { opacity: 1; transform: none; }
+
+  .exp-item::before {
+    content: '';
+    position: absolute; left: -4px; top: 6px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--bg); border: 1px solid var(--gold);
+  }
+
+  .exp-item:hover::before { background: var(--gold); }
+
+  .exp-meta {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 0.75rem; flex-wrap: wrap;
+  }
+
+  .exp-company {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    background: var(--surface);
+    padding: 0.2rem 0.75rem;
+    border: 1px solid var(--border-light);
+  }
+
+  .exp-role {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-location {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.25rem;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.6rem;
+  }
+
+  .exp-bullets li {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.7;
+  }
+
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--gold); font-size: 0.7rem;
+    top: 0.15rem;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg2); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-group::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .skill-group:hover { border-color: var(--border); transform: translateY(-3px); }
+  .skill-group:hover::before { transform: scaleX(1); }
+
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+
+  .skill-group-title::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--border);
+  }
+
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  .skill-tag {
+    font-size: 0.78rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--text-muted);
+    padding: 0.3rem 0.7rem;
+    background: rgba(232,234,240,0.04);
+    border: 1px solid var(--border-light);
+    letter-spacing: 0.04em;
+    transition: all 0.2s;
+  }
+
+  .skill-tag:hover {
+    color: var(--gold);
+    border-color: rgba(200,151,58,0.3);
+    background: var(--gold-dim);
+  }
+
+  /* ── CERTIFICATIONS ── */
+  #certifications { background: var(--bg); }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  .cert-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    transition: all 0.3s;
+  }
+
+  .cert-item:hover {
+    border-color: var(--border);
+    transform: translateX(4px);
+  }
+
+  .cert-icon {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: var(--gold-dim);
+    border: 1px solid rgba(200,151,58,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; color: var(--gold);
+    margin-top: 0.15rem;
+  }
+
+  .cert-text {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── AWARDS ── */
+  .awards-strip {
+    margin-top: 4rem;
+    background: linear-gradient(135deg, var(--gold-dim), transparent);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    padding: 2rem 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .award-item {
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+
+  .award-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .award-desc {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--bg2);
+    text-align: center;
+    padding: 8rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: 'CONNECT';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18vw;
+    font-weight: 700;
+    color: rgba(200,151,58,0.03);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .contact-inner { position: relative; z-index: 1; }
+
+  .contact-subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-body {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 3rem;
+    max-width: 500px;
+    margin-left: auto; margin-right: auto;
+  }
+
+  .contact-links {
+    display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 0.9rem 1.75rem;
+    border: 1px solid var(--border-light);
+    transition: all 0.3s;
+  }
+
+  .contact-link:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(200,151,58,0.15);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center; justify-content: space-between;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #hero { padding: 0 1.5rem; }
+    .hero-location { left: 1.5rem; right: 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .awards-strip { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.75rem; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">S. K. Singh</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Senior Technology Manager</span>
+    </div>
+
+    <h1>Sunit Kumar<br><span>Singh</span></h1>
+
+    <p class="hero-tagline">
+      Driving enterprise-scale engineering transformation across Banking & Financial Services — AI, DevSecOps, Cloud Architecture, and Large-Scale Automation.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">14+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Team Members Led</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Apps Transformed</div>
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get In Touch</a>
+      <a href="https://www.linkedin.com/in/sunit-singh-70891847" target="_blank" class="btn-ghost">LinkedIn Profile</a>
+    </div>
+  </div>
+
+  <div class="hero-location">
+    <div class="location-badge">
+      <div class="location-dot"></div>
+      <span>GUADALAJARA, MEXICO · AVAILABLE GLOBALLY</span>
+    </div>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      SCROLL TO EXPLORE
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a <strong>Senior Technology Manager at IBM</strong> with 14+ years of experience building and scaling world-class engineering organizations across Banking and Financial Services. I specialize in AI-enabled software development, cloud modernization, and DevSecOps transformation.
+      </p>
+      <p>
+        My work sits at the intersection of <strong>technology strategy and delivery excellence</strong> — I partner with CTO, architecture leadership, and business executives to turn strategic priorities into scalable engineering roadmaps and measurable technology outcomes.
+      </p>
+      <p>
+        Experienced in leading multi-disciplinary teams spanning full-stack development, platform engineering, DevOps, and quality engineering, delivering <strong>resilient microservices-based solutions on AWS, Kubernetes, and OpenShift</strong> within highly regulated environments. Strong expertise in establishing Test Automation Centers of Excellence (CoE) and implementing <strong>AI-assisted engineering practices</strong> to improve productivity, quality, and speed of delivery across distributed teams.
+      </p>
+      <p>
+        Demonstrated leadership in defining and governing <strong>Service Level Objectives (SLOs), KPIs, DORA metrics, and incident management frameworks</strong>, enabling improved reliability, release predictability, and operational performance. Extensive experience building and scaling CI/CD pipelines with integrated security, quality gates, and observability.
+      </p>
+      <p>
+        Proven ability to lead complex <strong>CFO transformation programs</strong> across 50+ applications and 35+ cross-functional teams, aligning engineering execution with business objectives, financial governance, and regulatory standards. Adept at driving cloud modernization — transitioning monolithic platforms to <strong>API-driven, event-based microservices architectures</strong>.
+      </p>
+      <p>
+        I've led global delivery organizations from Agile teams to programs of <strong>100+ professionals</strong> across the Americas, Europe, India, Mexico, the US, and the Philippines — always focusing on resilient, compliant, high-performing software.
+      </p>
+      <div class="highlight-box">
+        <p>"Passionate about advancing AI-driven engineering productivity, intelligent automation, and platform modernization to enable next-generation digital capabilities."</p>
+      </div>
+    </div>
+
+    <div class="about-sidebar">
+      <div class="info-card">
+        <div class="info-card-label">Current Role</div>
+        <div class="info-card-value">Senior Technology Manager, IBM</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Location</div>
+        <div class="info-card-value">Guadalajara, Mexico</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Email</div>
+        <div class="info-card-value"><a href="/cdn-cgi/l/email-protection#691a1c07001d1a0807030c0c1d291b0c0d000f0f04080005470a0604"><span class="__cf_email__" data-cfemail="e69593888f929587888c838392a69483828f80808b878f8ac885898b">[email&#160;protected]</span></a></div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Phone</div>
+        <div class="info-card-value">+52-3339479221</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">LinkedIn</div>
+        <div class="info-card-value"><a href="https://www.linkedin.com/in/sunit-singh-70891847" target="_blank">linkedin.com/in/sunit-singh-70891847</a></div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">Education</div>
+        <div class="info-card-value">B.Eng. Electrical Engineering — Biju Pattnaik University (8.22 GPA)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="exp-timeline">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-company">IBM</span>
+        <span class="exp-period">DEC 2025 – PRESENT</span>
+      </div>
+      <div class="exp-role">Senior Technology Manager — AI-Enabled Cloud Modernization & DevSecOps</div>
+      <div class="exp-location">📍 Guadalajara, Mexico · 18+ Direct Resources</div>
+      <ul class="exp-bullets">
+        <li>Leading enterprise-wide DevSecOps program including Pipeline Modernization, Automation Maturity Assessment, and AI Implementation across all business units.</li>
+        <li>Spearheading the AI Agentic Development Program from demo and POC through pricing discussions with senior executives.</li>
+        <li>Led evaluation and adoption of MCP for AI-powered developer productivity tools including Cursor, Windsurf, and Antigravity.</li>
+        <li>Defining governance, security, and compliance frameworks for integrating AI coding assistants into corporate CI/CD pipelines.</li>
+        <li>Leading IBM TCoE initiative for automation and process optimization across nearshore and onshore teams, designing Contract SLO/KPI deliverables.</li>
+        <li>Managing cloud modernization transforming legacy applications into AWS-based microservices architectures.</li>
+        <li>Acted as primary liaison between business stakeholders, engineering teams, architects, and leadership — translating requirements into executable technical and cloud delivery plans.</li>
+        <li>Defined and governed project scope, cloud roadmaps, milestones, dependencies, and migration strategies across parallel workstreams.</li>
+        <li>Proactively identified and mitigated cloud, security, performance, and integration risks, ensuring scalable and resilient AWS solutions.</li>
+        <li>Managed project financials including cloud cost forecasting, budget tracking, and reporting across multiple modernization initiatives.</li>
+        <li>Managing releases in ServiceNow with CAB Approval processes and post-deployment rollback planning.</li>
+        <li>Defining SLOs/KPIs for aging incidents and presenting metrics directly to senior executives.</li>
+        <li>Supported go-live readiness, release coordination, transition to operations, and post-implementation stabilization ensuring stable production handover.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-company">IBM</span>
+        <span class="exp-period">JAN 2025 – NOV 2025</span>
+      </div>
+      <div class="exp-role">Sr. Tech Manager (Dev & Automation) — Payment Platform</div>
+      <div class="exp-location">📍 Guadalajara, Mexico · 7+ Direct Resources · $4M+ Annual Billing</div>
+      <ul class="exp-bullets">
+        <li>Established a Test Automation Center of Excellence (CoE) delivering automated testing across UI (React, Salesforce CRM), API, Mobile, SAP, Oracle, and ETL systems on AWS.</li>
+        <li>Led cloud-native engineering on AWS using Docker, Kubernetes/OpenShift, and CI/CD pipelines for high-availability distributed systems.</li>
+        <li>Owned end-to-end delivery for distributed systems, balancing architecture, code quality, security, and regulatory compliance.</li>
+        <li>Provided technical oversight and architectural guidance for Java and TypeScript-based microservices, including API design, service orchestration, and integration patterns.</li>
+        <li>Reviewed application and automation code; guided engineers on design patterns, performance optimization, and secure coding practices.</li>
+        <li>Drove modernization from monolithic systems to microservices architectures, improving scalability and deployment frequency.</li>
+        <li>Implemented monitoring (Grafana, Elasticsearch) and security tooling (SonarQube, DAST, ZAP) across all pipelines.</li>
+        <li>Managed DORA metrics: deployment frequency, MTTR, and change failure rate across cross-functional teams.</li>
+        <li>Supported event-driven and messaging-based architectures (Kafka-style patterns) to improve system decoupling and throughput.</li>
+        <li>Built high-performing engineering teams through coaching, career development, and fostering a culture of ownership and accountability.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-company">IBM</span>
+        <span class="exp-period">2024 – JAN 2025</span>
+      </div>
+      <div class="exp-role">Program Manager / Transformation Sr. Consultant — Banking</div>
+      <div class="exp-location">📍 San Antonio, USA · 35+ Teams · 50+ Applications</div>
+      <ul class="exp-bullets">
+        <li>Led delivery across CFO applications (Oracle Financials, Treasury, HR, Procurement, FP&A) integrating ETL/DataStage, API, and Control-M solutions.</li>
+        <li>Coordinated 35+ teams and 50+ applications to streamline end-to-end delivery using DevOps, automation, and CI/CD.</li>
+        <li>Developed BI/Tableau dashboards for IBM Dev/Automation KPI visualization and executive reporting.</li>
+        <li>Conducted daily project status calls with 200+ team members including senior executives.</li>
+        <li>Led IBM CoE initiative for automation and process optimization across nearshore and offshore teams.</li>
+        <li>Oversaw full-cycle accounting operations ensuring accuracy and compliance in daily transactions, ledger entries, and reconciliations aligned with GAAP and internal policies.</li>
+        <li>Partnered closely with the CFO to identify, design, and implement process improvements enhancing efficiency and scalability.</li>
+        <li>Prepared and analyzed detailed financial statements, management reports, budgets, and operational performance metrics.</li>
+        <li>Managed and optimized ERP platforms (Oracle Financials, SAP, Coupa) to support accurate financial reporting and streamlined operations.</li>
+        <li>Gathered automation data points from 6+ internal teams and synthesized into SLO and Non-SLO metrics reporting — including Quarter-on-Quarter, Monthly, and Sprint-wise KPIs.</li>
+        <li>Reported Dev/Automation SLOs against IBM contract penalty thresholds to Senior Executive Director and VP.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-company">IBM</span>
+        <span class="exp-period">2019 – 2024</span>
+      </div>
+      <div class="exp-role">Senior Manager (Dev & Automation) / Delivery Manager — Banking</div>
+      <div class="exp-location">📍 Mexico · 35+ Resources · Payments LOB</div>
+      <ul class="exp-bullets">
+        <li>Led Delivery Manager and Automation Architect roles across Payment LOBs (IMM, ACH, Fraud, OFAC, BillPay, Disbursement, Consumer Loan, AML, CIP, KYC).</li>
+        <li>Provided solutions for IMM Modernization and ACH Data Extractor/Response Processor Batch Jobs.</li>
+        <li>Worked as Tech Lead on Classic projects: Parental Youth Control, MSR/DOT COM Checking & Savings, and Talon projects on Microservices; also served as Automation Specialist with Microsoft vendor KOBIE controller creation.</li>
+        <li>Implemented extensive performance, security, and integration testing in CI pipelines using JMeter, Taurus, and Kafka consumers.</li>
+        <li>Extensive hands-on experience with WireMock standalone and automation in CI pipeline framework; TDD, BDD, and pair programming practices.</li>
+        <li>Designed and deployed microservices solutions leveraging Spring Boot, Docker, Jenkins, and OpenShift.</li>
+        <li>Delivered Test Automation strategies with 100% coverage across Unit, Integration, Functional, E2E, Performance, and Security test stages.</li>
+        <li>Extensive experience with QTEST publish automation and YAML scripting for pipeline-integrated reporting.</li>
+        <li>Prepared and delivered monthly LOB/Domain MORs to Directors, Executive Directors, and Tech Heads; facilitated annual client satisfaction surveys and drove YOY improvement action plans.</li>
+        <li>Analyzed delivery data to identify trends and optimize future operations; collaborated with cross-functional teams for timely issue resolution.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-company">TCS</span>
+        <span class="exp-period">2012 – 2019</span>
+      </div>
+      <div class="exp-role">QA Delivery Manager — BFSI Customer (Capital Markets, Fixed Income)</div>
+      <div class="exp-location">📍 Mexico · 35+ Resources · Wealth Management</div>
+      <ul class="exp-bullets">
+        <li>Managed 35+ development and testing resources across locations, reporting directly on 18 resources in Mexico.</li>
+        <li>Supported QA Nearshore capabilities RFPs for USAA and CitiBank across Capital Markets and Fixed Income domains.</li>
+        <li>Worked directly with the Centre Head on Financial & Budgeting projected margin financial reporting for accounts.</li>
+        <li>Drove QA governance calls highlighting test strategy, process improvements, and optimization across multiple cross-vendor environments (IBM, Capgemini).</li>
+        <li>Designed and maintained manual and automated testing frameworks using UFT and VB Script for regression testing.</li>
+        <li>Reviewed code changes to verify adherence to established coding standards; executed smoke tests after each build release.</li>
+        <li>Created, maintained, and executed automated tests for functional and non-functional requirements; maintained full defect tracking database throughout the SDLC.</li>
+        <li>Governed and maintained end-to-end Testing Lifecycle process documentation (STLC+) under both Waterfall and Agile/SAFe methodologies.</li>
+        <li>Expertise in frontend web application testing, web services testing, and Mainframe testing.</li>
+        <li>Conducted a POC for Flaky Test Automation — identifying root causes of non-deterministic test failures and implementing stabilization strategies to improve test suite reliability and CI pipeline confidence.</li>
+        <li>Awarded Best Leadership Nearshore Award twice (2017 & 2018).</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Skills & Technologies</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid">
+
+    <div class="skill-group">
+      <div class="skill-group-title">AI & Automation</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Cursor</span>
+        <span class="skill-tag">Windsurf</span>
+        <span class="skill-tag">IBM watsonx.ai</span>
+        <span class="skill-tag">Google Antigravity</span>
+        <span class="skill-tag">LLM Tools</span>
+        <span class="skill-tag">Gen-AI</span>
+        <span class="skill-tag">RPA (Automation Anywhere)</span>
+        <span class="skill-tag">MCP</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Programming</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">Groovy</span>
+        <span class="skill-tag">YAML</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">COBOL</span>
+        <span class="skill-tag">JCL</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">DevOps & Cloud</div>
+      <div class="skill-tags">
+        <span class="skill-tag">AWS</span>
+        <span class="skill-tag">IBM Cloud</span>
+        <span class="skill-tag">Kubernetes</span>
+        <span class="skill-tag">OpenShift</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Jenkins</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">CI/CD</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Testing & Quality</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Selenium</span>
+        <span class="skill-tag">Playwright</span>
+        <span class="skill-tag">Cypress</span>
+        <span class="skill-tag">Tosca</span>
+        <span class="skill-tag">Cucumber / BDD</span>
+        <span class="skill-tag">JMeter</span>
+        <span class="skill-tag">Postman</span>
+        <span class="skill-tag">SoapUI</span>
+        <span class="skill-tag">ReadyAPI</span>
+        <span class="skill-tag">Sauce Labs</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Monitoring & Security</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Grafana</span>
+        <span class="skill-tag">Kibana</span>
+        <span class="skill-tag">Splunk</span>
+        <span class="skill-tag">SonarQube</span>
+        <span class="skill-tag">Polaris</span>
+        <span class="skill-tag">X-Ray</span>
+        <span class="skill-tag">DAST / ZAP</span>
+        <span class="skill-tag">Elasticsearch</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Leadership & Delivery</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SAFe / Agile</span>
+        <span class="skill-tag">Program Management</span>
+        <span class="skill-tag">DORA Metrics</span>
+        <span class="skill-tag">SLO/KPI Governance</span>
+        <span class="skill-tag">JIRA / Confluence</span>
+        <span class="skill-tag">ServiceNow</span>
+        <span class="skill-tag">Stakeholder Mgmt</span>
+        <span class="skill-tag">QTEST / HP ALM</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">Finance & Accounting</div>
+      <div class="skill-tags">
+        <span class="skill-tag">ERP Platforms</span>
+        <span class="skill-tag">SAP</span>
+        <span class="skill-tag">Oracle Financials</span>
+        <span class="skill-tag">Coupa</span>
+        <span class="skill-tag">GAAP Compliance</span>
+        <span class="skill-tag">CFO Programs</span>
+        <span class="skill-tag">Financial Reporting</span>
+        <span class="skill-tag">Budget Tracking</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section id="certifications">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="cert-grid">
+    <div class="cert-item">
+      <div class="cert-icon">☁</div>
+      <div class="cert-text">AWS Certified & IBM Cloud Certified</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🤖</div>
+      <div class="cert-text">IBM Generative AI Governance Sales Foundation & Expert</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🤖</div>
+      <div class="cert-text">IBM Consulting Generative AI Advanced</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🧠</div>
+      <div class="cert-text">IBM GEN-AI watsonx.ai Sales Foundation & Advanced</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🗄</div>
+      <div class="cert-text">IBM GEN-AI watsonx.data Sales Foundation</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🏛</div>
+      <div class="cert-text">IBM GEN-AI watsonx.governance Sales Foundation</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">✓</div>
+      <div class="cert-text">QE Solution Delivery Certified by IBM</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🔗</div>
+      <div class="cert-text">Certified API Test Automation — IBM</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">⚡</div>
+      <div class="cert-text">RPA Automation Certified — Automation Anywhere</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🏦</div>
+      <div class="cert-text">Oracle Professional Account Payable Implementation Certified</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🧪</div>
+      <div class="cert-text">ISTQB Certified</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">📋</div>
+      <div class="cert-text">Certified in Test Management Tool</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">⚙</div>
+      <div class="cert-text">Green Belt in Six Sigma</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🏅</div>
+      <div class="cert-text">Certified Scrum Professional (CSP)</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🤝</div>
+      <div class="cert-text">IBM GBS — Business Services, Client Co-Creation</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🤖</div>
+      <div class="cert-text">IBM Consulting Generative AI Foundations</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">🧩</div>
+      <div class="cert-text">Combinatorial Test Design</div>
+    </div>
+  </div>
+
+  <div class="awards-strip">
+    <div class="award-item">
+      <div class="award-title">🏆 Best Learner Award 2020</div>
+      <div class="award-desc">336 hours of study · 13 IBM certifications in one year</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">🥇 #1 Assets & Posters — IBM LATAM</div>
+      <div class="award-desc">2 Assets & 2 Posters selected in 1st spot across IBM LATAM</div>
+    </div>
+    <div class="award-item">
+      <div class="award-title">🏅 Best Leadership Nearshore</div>
+      <div class="award-desc">Awarded by TCS — 2017 & 2018 (two consecutive years)</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-subtitle">Let's Connect</div>
+    <h2 class="contact-heading">Open to Opportunities &<br>Collaborations</h2>
+    <p class="contact-body">
+      Whether it's enterprise transformation, AI strategy, or building world-class engineering teams — let's talk.
+    </p>
+    <div class="contact-links">
+      <a href="/cdn-cgi/l/email-protection#770402191e030416191d121203370512131e11111a161e1b5914181a" class="contact-link">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+        <span class="__cf_email__" data-cfemail="4033352e293433212e2a252534003225242926262d21292c6e232f2d">[email&#160;protected]</span>
+      </a>
+      <a href="tel:+523339479221" class="contact-link">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.17h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.09 6.09l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +52-3339479221
+      </a>
+      <a href="https://www.linkedin.com/in/sunit-singh-70891847" target="_blank" class="contact-link">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn Profile
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 Sunit Kumar Singh · All rights reserved</div>
+  <div class="footer-brand">S. K. Singh</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Scroll animation for experience items
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.exp-item').forEach(el => observer.observe(el));
+
+  // Active nav link
+  const sections = document.querySelector
